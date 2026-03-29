@@ -2,7 +2,7 @@ import { FeaturedProducts } from "../components";
 import Hero from "../components/Hero";
 import { customFetch } from "../Utils";
 
-const url = "./Products?featured=true";
+const url = "/products?featured=true";
 
 export const loader = async () => {
   const response = await customFetch(url);

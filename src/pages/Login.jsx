@@ -5,6 +5,7 @@ import { toast } from "react-toastify";
 import { Store } from "../Store";
 import { loginUser } from "../feature/User/userSlice";
 import { useDispatch } from "react-redux";
+// eslint-disable-next-line react-refresh/only-export-components
 export const action =
   (Store) =>
   async ({ request }) => {

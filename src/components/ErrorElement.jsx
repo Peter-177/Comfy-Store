@@ -2,9 +2,8 @@ import { useRouteError } from "react-router-dom";
 
 const ErrorElement = () => {
   const error = useRouteError();
-  if (error.status === 404) {
-    return <div>there was an error...</div>;
-  }
+  console.log(error);
+  return <h4 className="py-24 text-center font-bold text-4xl">there was an error...</h4>;
 };
 
 export default ErrorElement;

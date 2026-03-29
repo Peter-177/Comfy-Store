@@ -24,64 +24,69 @@ import { action as checkoutAction } from "./components/CheckoutForm";
 import { loader as OrderLoader } from "./pages/Orders";
 import { Store } from "./Store";
 
-const router = createBrowserRouter([
+const router = createBrowserRouter(
+  [
+    {
+      path: "/",
+      element: <HomeLayout />,
+      errorElement: <Error />,
+      children: [
+        {
+          index: true,
+          element: <Landing />,
+          errorElement: <ErrorElement />,
+          loader: landingLoader,
+        },
+        {
+          path: "products",
+          element: <Products />,
+          errorElement: <ErrorElement />,
+          loader: ProductLoader,
+        },
+        {
+          path: "products/:id",
+          element: <SingleProduct />,
+          errorElement: <ErrorElement />,
+          loader: singleProductLoader,
+        },
+        {
+          path: "Checkout",
+          element: <Checkout />,
+          loader: checkoutLoader(Store),
+          action: checkoutAction(Store),
+        },
+        {
+          path: "Orders",
+          element: <Orders />,
+          loader: OrderLoader(Store),
+        },
+        {
+          path: "Cart",
+          element: <Cart />,
+        },
+        {
+          path: "About",
+          element: <About />,
+        },
+      ],
+    },
+    {
+      path: "/login",
+      element: <Login />,
+      errorElement: <Error />,
+      action: loginAction(Store),
+    },
+    {
+      path: "/register",
+      element: <Register />,
+      errorElement: <Error />,
+      action: registerAction,
+    },
+  ],
   {
-    path: "/",
-    element: <HomeLayout />,
-    errorElement: <Error />,
-    children: [
-      {
-        index: true,
-        element: <Landing />,
-        errorElement: <ErrorElement />,
-        loader: landingLoader,
-      },
-      {
-        path: "products",
-        element: <Products />,
-        errorElement: <ErrorElement />,
-        loader: ProductLoader,
-      },
-      {
-        path: "products/:id",
-        element: <SingleProduct />,
-        errorElement: <ErrorElement />,
-        loader: singleProductLoader,
-      },
-      {
-        path: "Checkout",
-        element: <Checkout />,
-        loader: checkoutLoader(Store),
-        action: checkoutAction(Store),
-      },
-      {
-        path: "Orders",
-        element: <Orders />,
-        loader: OrderLoader(Store),
-      },
-      {
-        path: "Cart",
-        element: <Cart />,
-      },
-      {
-        path: "About",
-        element: <About />,
-      },
-    ],
-  },
-  {
-    path: "/login",
-    element: <Login />,
-    errorElement: <Error />,
-    action: loginAction(Store),
-  },
-  {
-    path: "/register",
-    element: <Register />,
-    errorElement: <Error />,
-    action: registerAction,
-  },
-]);
+    basename: "/Comfy-Store",
+  }
+);
 
 const App = () => {
   return <RouterProvider router={router} />;
